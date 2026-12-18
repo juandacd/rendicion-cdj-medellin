@@ -302,6 +302,43 @@ footer .mono{font-size:11px; letter-spacing:.08em; text-transform:uppercase; col
   nav{display:none} section{break-inside:avoid; padding:28px 0}
   .hero-bg img{filter:grayscale(1) brightness(.55)}
 }
+/* ---------- escríbenos (formulario privado) ---------- */
+.escribenos{max-width:760px}
+.form-card{background:var(--papel-2); border:1px solid var(--linea); border-radius:var(--r); box-shadow:var(--sombra); padding:28px}
+.form-card form{display:grid; gap:18px}
+.campo{display:grid; gap:6px}
+.campo label, .campo .lbl{font-weight:700; font-size:14.5px; color:var(--tinta)}
+.campo .op{font-weight:500; color:var(--humo); font-size:13px}
+.campo input[type=text], .campo input[type=email], .campo select, .campo textarea{
+  width:100%; font:inherit; font-size:16px; color:var(--tinta); background:var(--papel);
+  border:1px solid var(--linea-fuerte); border-radius:10px; padding:11px 13px;
+}
+.campo textarea{min-height:150px; resize:vertical; line-height:1.5}
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible{
+  outline:2px solid var(--azul); outline-offset:1px; border-color:var(--azul)
+}
+.campo input:disabled{opacity:.55; cursor:not-allowed}
+.campo .ayuda{font-size:12.5px; color:var(--humo); margin:0}
+.fila2{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+.anon{display:flex; gap:10px; align-items:flex-start; font-size:15px; color:var(--tinta-2)}
+.anon input{width:20px; height:20px; margin:2px 0 0; accent-color:var(--carmin); flex:0 0 auto}
+.anon input:focus-visible{outline:2px solid var(--azul); outline-offset:2px}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.form-acciones{display:flex; flex-wrap:wrap; align-items:center; gap:14px}
+.btn-enviar{
+  font:inherit; font-size:15px; font-weight:700; cursor:pointer; color:#fff; background:var(--carmin-2);
+  border:0; border-radius:999px; padding:12px 26px; transition:background .15s;
+}
+.btn-enviar:hover{background:var(--carmin)}
+.btn-enviar:focus-visible{outline:2px solid var(--azul); outline-offset:3px}
+.btn-enviar:disabled{opacity:.6; cursor:progress}
+.estado{margin:0; font-size:15px; font-weight:600}
+.estado.ok{color:#0E7A43}
+.estado.error{color:var(--carmin-2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .estado.ok{color:#5FD79A}}
+:root[data-theme="dark"] .estado.ok{color:#5FD79A}
+.nota-datos{margin:18px 0 0; font-size:13px; color:var(--humo); max-width:64ch}
+@media (max-width:640px){ .form-card{padding:20px} }
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
 </style>
 </head>
@@ -348,6 +385,7 @@ footer .mono{font-size:11px; letter-spacing:.08em; text-transform:uppercase; col
     <a href="#normativa">Soporte normativo</a>
     <a href="#galeria">Galería</a>
     <a href="#sigue">Lo que sigue</a>
+    <a href="#escribenos">Escríbenos</a>
   </div>
 </nav>
 
@@ -1114,6 +1152,71 @@ footer .mono{font-size:11px; letter-spacing:.08em; text-transform:uppercase; col
   </div>
 </section>
 
+<!-- ============ ESCRÍBENOS ============ -->
+<section id="escribenos">
+  <div class="wrap escribenos">
+    <div class="sec-head">
+      <p class="eyebrow azul">09 · Tu voz</p>
+      <h2>Queremos escucharte</h2>
+      <p>Esta rendición de cuentas es también una conversación. Si tienes una retroalimentación,
+      una crítica constructiva, un agradecimiento o una idea para las juventudes de Medellín,
+      escríbenos. Tu mensaje es <b>privado</b>: no se publica en esta página y solo lo leemos
+      los consejeros.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="form-mensaje" novalidate>
+        <div class="campo">
+          <label for="f-tipo">Tipo de mensaje</label>
+          <select id="f-tipo" name="Tipo de mensaje">
+            <option>Retroalimentación</option>
+            <option>Crítica constructiva</option>
+            <option>Agradecimiento</option>
+            <option>Idea o propuesta</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="f-mensaje">Tu mensaje <span class="op">(obligatorio)</span></label>
+          <textarea id="f-mensaje" name="Mensaje" required maxlength="3000" aria-describedby="f-mensaje-ayuda"></textarea>
+          <p class="ayuda" id="f-mensaje-ayuda">Cuéntanos con tus palabras. Máximo 3.000 caracteres.</p>
+        </div>
+
+        <label class="anon" for="f-anonimo">
+          <input type="checkbox" id="f-anonimo" name="anonimo">
+          <span>Enviar de forma anónima. No se enviará mi nombre ni mi contacto.</span>
+        </label>
+
+        <div class="fila2" id="datos-contacto">
+          <div class="campo">
+            <label for="f-nombre">Nombre <span class="op">(opcional)</span></label>
+            <input type="text" id="f-nombre" name="Nombre" autocomplete="name" maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="f-contacto">Correo o teléfono <span class="op">(opcional)</span></label>
+            <input type="text" id="f-contacto" name="Contacto" autocomplete="email" maxlength="120" aria-describedby="f-contacto-ayuda">
+            <p class="ayuda" id="f-contacto-ayuda">Solo si quieres que te respondamos.</p>
+          </div>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label>No marcar esta casilla <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form-acciones">
+          <button class="btn-enviar" type="submit" id="btn-enviar">Enviar mensaje</button>
+          <p class="estado" id="estado" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+
+    <p class="nota-datos">La información que compartas se usa únicamente para recibir y responder
+    tu mensaje y no se publica. El envío se procesa mediante el servicio Web3Forms, que lo entrega
+    por correo a los consejeros.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot-in">
     <div class="foot-logos">
@@ -1145,6 +1248,62 @@ function abrirDoc(id){
   }
   setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
 }
+(function(){
+  var form = document.getElementById('form-mensaje');
+  if(!form){ return; }
+  var btn = document.getElementById('btn-enviar');
+  var estado = document.getElementById('estado');
+  var anon = document.getElementById('f-anonimo');
+  var nombre = document.getElementById('f-nombre');
+  var contacto = document.getElementById('f-contacto');
+  var msg = document.getElementById('f-mensaje');
+  function mostrar(texto, clase){
+    estado.textContent = texto;
+    estado.className = 'estado' + (clase ? ' ' + clase : '');
+    estado.setAttribute('role', clase === 'error' ? 'alert' : 'status');
+  }
+  anon.addEventListener('change', function(){
+    nombre.disabled = contacto.disabled = anon.checked;
+    if(anon.checked){ nombre.value = ''; contacto.value = ''; }
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var texto = msg.value.trim();
+    if(!texto){
+      mostrar('Escribe tu mensaje antes de enviar.', 'error');
+      msg.focus();
+      return;
+    }
+    if(form.elements['botcheck'].checked){ mostrar('Gracias, tu mensaje fue enviado.', 'ok'); form.reset(); return; }
+    var datos = {
+      access_key: 'b301b971-c988-4d93-9b7f-e8cfc5fbc99d',
+      subject: 'Nuevo mensaje desde la rendición de cuentas CDJ',
+      from_name: 'Rendición de cuentas CDJ',
+      'Tipo de mensaje': form.elements['Tipo de mensaje'].value,
+      'Mensaje': texto,
+      'Nombre': anon.checked ? 'Anónimo' : (nombre.value.trim() || 'No indicado'),
+      'Contacto': anon.checked ? 'No indicado' : (contacto.value.trim() || 'No indicado')
+    };
+    var c = contacto.value.trim();
+    if(!anon.checked && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){ datos.replyto = c; }
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    mostrar('Enviando tu mensaje…', '');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(datos)
+    }).then(function(r){ return r.json().then(function(j){ return {ok: r.ok && j.success, j: j}; }); })
+    .then(function(res){
+      if(!res.ok){ throw new Error((res.j && res.j.message) || 'error'); }
+      mostrar('¡Gracias! Tu mensaje fue enviado de forma privada a los consejeros.', 'ok');
+      form.reset(); nombre.disabled = contacto.disabled = false;
+    }).catch(function(){
+      mostrar('No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo en unos minutos.', 'error');
+    }).then(function(){
+      btn.disabled = false; btn.textContent = 'Enviar mensaje';
+    });
+  });
+})();
 </script>
 </body>
 </html>
