@@ -163,8 +163,10 @@ h2{font-weight:800; font-size:clamp(30px,4.4vw,46px); line-height:1; text-transf
 figure{margin:16px 0 0; border-radius:var(--r); overflow:hidden; border:1px solid var(--linea); background:var(--papel-2); max-width:620px}
 figure img{width:100%; aspect-ratio:16/10; object-fit:cover}
 figure.retratovert img{aspect-ratio:4/5}
-.reel{max-width:400px}
-.reel iframe{display:block; width:100%; aspect-ratio:9/16; min-height:560px; border:0; background:var(--papel-2)}
+.reel{max-width:420px}
+/* Reel de Instagram: la tarjeta (cabecera + video + barra inferior) mide ~130 px fijos + ~1.55 x el ancho */
+.ig-embed{display:block; margin:0 auto; width:100%; max-width:420px; height:780px; border:0; overflow:hidden; aspect-ratio:auto; transform:none; background:var(--papel-2)}
+@media (max-width:470px){.ig-embed{height:calc((100vw - 50px) * 1.55 + 130px)}}
 figcaption{padding:10px 14px; font-size:12.5px; color:var(--humo); border-top:1px solid var(--linea)}
 .videolink{position:relative; display:block; text-decoration:none}
 .videolink::after{
@@ -651,7 +653,7 @@ footer .mono{font-size:11px; letter-spacing:.08em; text-transform:uppercase; col
         <p>En la misma sesión intervino <b>Sara Gil</b>, en representación de Primero los Jóvenes, con un llamado sobre salud mental, empleo juvenil y libertad religiosa, y la propuesta de articular a la Secretaría de Salud, la Secretaría de la Juventud y las organizaciones religiosas en la prevención y el acompañamiento.</p>
         <p class="quien"><b>Vocería:</b> Juan David Correa Duque y Sara Gil · <b>Escenario:</b> Concejo de Medellín, sesión conjunta.</p>
         <figure class="reel">
-          <iframe src="https://www.instagram.com/reel/Dbjkn1oOVDV/embed/" title="Intervención de Juan David Correa Duque ante el Concejo de Medellín (Instagram)" loading="lazy" allowfullscreen scrolling="no" frameborder="0"></iframe>
+          <iframe class="ig-embed" src="https://www.instagram.com/reel/Dbjkn1oOVDV/embed/" title="Intervención de Juan David Correa Duque ante el Concejo de Medellín (Instagram)" loading="lazy" allowfullscreen scrolling="no" frameborder="0"></iframe>
           <figcaption>Intervención de Juan David Correa Duque en la sesión conjunta en el Concejo de Medellín, 1 de agosto de 2026.</figcaption>
         </figure>
         <div class="figduo">
@@ -771,7 +773,7 @@ footer .mono{font-size:11px; letter-spacing:.08em; text-transform:uppercase; col
         <p>En la misma sesión, <b>Juan David Correa Duque</b> presentó una intervención técnica de cinco minutos, respaldada por un documento de soporte (noviembre de 2026): <i>«Barreras para la permanencia, la seguridad y la movilidad de los jóvenes universitarios en Medellín»</i>. Organiza la evidencia en tres pilares: permanencia en la educación superior (el 36,2 % de los jóvenes de 18 a 28 años ha considerado abandonar sus estudios), seguridad (el 58,1 % siente que hay zonas de la ciudad a las que no puede acceder) y movilidad (el 8,1 % invierte más de una hora por sentido en desplazarse). Señala además que las fuentes consultadas no traen datos de hurto a estudiantes en los entornos universitarios. Propone tres líneas: rutas seguras permanentes, herramientas de permanencia para quien ya ingresó y planeación de ciudad pensada en el joven del barrio, con una mesa interinstitucional permanente articulada por la Secretaría de la Juventud. Deja cinco preguntas y cuatro solicitudes concretas al Concejo.</p>
         <p class="quien"><b>Presidencia y vocería:</b> Sara Gil · <b>Intervención técnica:</b> Juan David Correa Duque · <b>Escenario:</b> Concejo de Medellín, sesión conjunta.</p>
         <figure class="reel">
-          <iframe src="https://www.instagram.com/reel/DgDBK9LOJOG/embed/" title="Intervención de Sara Gil en la segunda sesión conjunta con el Concejo de Medellín (Instagram)" loading="lazy" allowfullscreen scrolling="no" frameborder="0"></iframe>
+          <iframe class="ig-embed" src="https://www.instagram.com/reel/DgDBK9LOJOG/embed/" title="Intervención de Sara Gil en la segunda sesión conjunta con el Concejo de Medellín (Instagram)" loading="lazy" allowfullscreen scrolling="no" frameborder="0"></iframe>
           <figcaption>Intervención de Sara Gil en la segunda sesión conjunta con el Concejo de Medellín, 22 de noviembre de 2026.</figcaption>
         </figure>
         <div class="adjuntos">
